@@ -1,0 +1,1 @@
+[![Build](https://github.com/KaramelkinV1/ibankApiTests/actions/workflows/gradle.yml/badge.svg)](https://github.com/KaramelkinV1/ibankApiTests/actions/workflows/gradle.yml)
