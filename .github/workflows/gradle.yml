@@ -1,6 +1,6 @@
 name: Build
 
-on: [push, pull_request]
+on: [ push, pull_request ]
 
 jobs:
   build:
@@ -16,15 +16,8 @@ jobs:
       - name: Start SUT
         run: java -jar ./artifacts/app-ibank.jar -P:profile=test &
 
-      - name: Wait for SUT
-        run: |
-          for i in $(seq 1 30); do
-            curl -s http://localhost:9999 > /dev/null && exit 0
-            sleep 1
-          done
-          echo "SUT did not start" && exit 1
+      - name: Grant execute permission
+        run: chmod +x gradlew
 
       - name: Run tests
-        run: |
-          chmod +x gradlew
-          ./gradlew test --info -Dselenide.headless=true
+        run: ./gradlew test --info -Dselenide.headless=true

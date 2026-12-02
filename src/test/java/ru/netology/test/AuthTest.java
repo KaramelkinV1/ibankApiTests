@@ -36,7 +36,9 @@ class AuthTest {
     void shouldLoginActiveUser() {
         var user = getRegisteredUser("active");
         login(user.getLogin(), user.getPassword());
-        $("h2").shouldHave(Condition.text("Личный кабинет"));
+        $("h2")
+                .shouldBe(Condition.visible)
+                .shouldHave(Condition.text("Личный кабинет"));
     }
 
     @Test
